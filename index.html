@@ -277,7 +277,7 @@ let qa=null;
 function qaCard(){if(qa.shown||qa.t==='water')return '';return `<div class="card pop"><b>${qa.t==='act'?'Hai svolto '+esc(qa.n)+'?':'Hai preso '+esc(qa.n)+'?'}</b><div class="row" style="margin-top:8px"><button class="p" onclick="qaDo(1)">Sì</button><button onclick="qaDo(0)">No</button></div></div>`}
 function qaDo(y){closeSheet();if(y){sel=fm(new Date());const w=W();if(qa.t==='act'){w.act.push({n:qa.n,ok:true});boom()}else{let i=D.pills.findIndex(p=>p.n===qa.n);if(i<0){D.pills.push({n:qa.n,t:''});i=D.pills.length-1}pill(i,true)}save()}qa=null;render()}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-applyTheme();applyAccent();
+applyTheme();
 let SH=null,NP={i:null,v:''},TP={i:null,h:0,m:0},rk='gym';
 function sheet(h){closeSheet();const d=document.createElement('div');d.className='sh-bg';d.innerHTML='<div class="sh">'+h+'</div>';d.addEventListener('click',e=>{if(e.target===d)closeSheet()});document.body.appendChild(d);SH=d}
 function closeSheet(){if(SH){SH.remove();SH=null}}
@@ -355,5 +355,6 @@ function secTrain(){const pts=Object.keys(D.bw).sort().map(k=>[k,D.bw[k]]);retur
 <h2>Schede salvate</h2>${D.tpl.map((t,i)=>`<div class="card row"><span>${esc(t.n)}<br><span class="mu">${t.ex.length} esercizi</span></span><button class="s" onclick="shareTpl(${i})">Condividi</button><button class="s d" onclick="D.tpl.splice(${i},1);save();render()">✕</button></div>`).join('')||'<div class="mu">Nessuna: salvale dalla schermata Oggi.</div>'}<div class="card"><div class="row"><input id="sc" placeholder="Codice scheda di un amico" autocapitalize="characters"><button class="s" onclick="importTpl()">Importa</button></div></div>
 <h2>Pillole / integratori</h2>${D.pills.map((p,i)=>`<div class="card row"><span>${esc(p.n)} <span class="mu">${esc(p.t)}</span></span><button class="s d" onclick="D.pills.splice(${i},1);save();render()">✕</button></div>`).join('')}<div class="row"><input id="pn" placeholder="Nome"><input id="pt" type="time" class="s" style="width:110px"><button class="s" onclick="D.pills.push({n:$('#pn').value||'Pillola',t:$('#pt').value});save();render()">+</button></div>`}
 function secProg(){const tot=Object.values(D.w).filter(w=>w.done).length,bs=bestStreak(),B=[['🥉','Primo allenamento',tot>=1],['💪','10 allenamenti',tot>=10],['🏅','50 allenamenti',tot>=50],['🔥','7 giorni di fila',bs>=7],['⚡','30 giorni di fila',bs>=30],['👑','100 giorni di fila',bs>=100]];return `${weekCard()}${recCard()}<h2>Traguardi</h2><div class="card chips">${B.map(b=>`<div style="text-align:center;width:30%;opacity:${b[2]?1:.28}"><div style="font-size:30px">${b[0]}</div><div class="mu">${b[1]}</div></div>`).join('')}</div><h2>Statistiche</h2><div class="card">Allenamenti completati: <b>${tot}</b><br>Streak attuale: <b>${streak()}</b> 🔥<br>Miglior streak: <b>${bs}</b></div>`}
+applyAccent();
 boot();
 </script></body></html>
