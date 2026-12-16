@@ -1,6 +1,3 @@
-
-Sw
- · JS
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){}
